@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 companion</title>
+<meta name="claude:search" content="An unofficial GTA 6 guide and tracker. Set your chapter, tick off main and side missions, and get a checklist of what to do and what you can miss before the chapter's last mission. It also has collectible counters with 100% targets, a searchable cheat list, car locations including Randy's wish list, safehouses and shops by area, and a money planner. Sunset-coloured tabs over a palm-tree skyline, like a game walkthrough or checklist app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a2226);--ink:light-dark(#10282c,#eaf6f4);--soft:light-dark(#5b6e70,#9fbcbc);
+--pink:#ff3d7f;--teal:light-dark(#0f5c63,#13757e);--sun:#ffd23f;--warn:light-dark(#b3261e,#ff8a80);
+--card:light-dark(#f2f8f7,#10343a);--line:light-dark(#d5e3e2,#1d4a50);--ok:light-dark(#0f7d5c,#4fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}
+h3{margin:0 0 8px;font-size:18px}
+header{background:var(--pink);color:#fff;overflow:hidden}
+.hero{max-width:1240px;margin:auto;padding:28px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero p{margin:6px 0 0;max-width:50ch}
+.big{font-family:Anton,Impact,sans-serif;font-size:clamp(48px,9vw,84px);line-height:1;color:var(--sun);text-align:right}
+.big small{display:block;font:600 14px Inter,sans-serif;color:#fff}
+.sky{display:block;width:100%;height:90px;margin-top:-10px}
+nav{background:var(--teal);position:sticky;top:0;z-index:5}
+nav div{max-width:1240px;margin:auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-bottom:4px solid transparent;min-height:44px}
+nav a[aria-current]{border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:24px 20px 60px}
+section[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.head p{margin:0;color:var(--soft)}
+form.add,.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--pink);flex:none;margin:0}
+textarea{width:100%;min-height:64px;resize:vertical}
+.grow{flex:1 1 200px}
+button{font:700 15px Inter,sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--pink);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.x{background:transparent;color:var(--soft);padding:6px 10px;min-width:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.card{background:var(--card);border-radius:14px;padding:16px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border:0}
+ul.list label{display:flex;gap:12px;align-items:flex-start;flex:1;cursor:pointer}
+li.done .t{text-decoration:line-through;color:var(--soft)}
+.t{flex:1;overflow-wrap:anywhere}
+.tag{font-size:13px;color:var(--soft)}
+.flag{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border-radius:6px;background:var(--line);margin-inline-start:4px}
+.flag.w{background:var(--warn);color:#fff}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:6px}
+.bar.ok i{background:var(--ok)}
+.where{background:var(--teal);color:#fff;border-radius:14px;padding:18px}
+.where label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
+.where input,.where select{width:100%;margin-top:4px;background:#fff;color:#10282c;border-color:transparent}
+.where .tag{color:#d8f0ee}
+.where button{background:var(--sun);color:#10282c}
+.plan h3{margin-top:18px}.plan h3:first-child{margin-top:0}
+.plan p{margin:4px 0}
+.warn{color:var(--warn);font-weight:700}
+.okc{color:var(--ok);font-weight:700}
+details.ch{background:var(--card);border-radius:14px;margin-bottom:12px}
+details.ch summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:12px;align-items:center;min-height:44px}
+details.ch summary span{flex:1}
+details.ch .in{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.count{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:28px}
+.count button{font-size:22px;width:48px;padding:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--teal);color:#fff;border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1.1;color:var(--sun)}
+.empty{color:var(--soft);padding:8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+#answer{white-space:pre-wrap;margin-top:12px;line-height:1.6;background:var(--card);border-radius:12px;padding:14px}
+#answer:empty{display:none}
+.seq{font-size:20px;letter-spacing:2px;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.status{font-size:13px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:10px;align-items:center;z-index:9}
+#toast[hidden]{display:none}
+#toast button{background:var(--sun);color:#10282c}
+#areaChips button{background:rgba(255,255,255,.16);color:#fff;font-weight:600}#areaChips button[aria-pressed=true]{background:var(--sun);color:#10282c}
+ol.how{margin:0;padding-inline-start:20px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.big{text-align:left}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div>
+      <h1>GTA 6 companion</h1>
+      <p>Set your chapter, see what's left and what you could miss before the chapter's last mission, and track everything for 100%.</p>
+      <div class="status" id="status">Saved in this browser</div>
+    </div>
+    <div class="big" id="overall">0%<small>story missions ticked</small></div>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="930" cy="70" r="46" fill="#ffd23f"/>
+    <path fill="#0f5c63" d="M0 90V62h60V40h30v22h40V20h24v42h50V50h40V30h20v32h60V44h36v18h80V10h18v52h50V36h40v26h90V48h30v14h60V24h26v38h70V54h40V34h24v28h90V46h50v16h60V28h28v34h60v28z"/>
+    <g fill="#0b3f45"><path d="M118 90V40h4v50z"/><path d="M120 40c-14-8-26-4-34 2 10-2 20 0 30 4-12 0-22 6-26 14 8-6 20-10 30-12zm0 0c14-8 26-4 34 2-10-2-20 0-30 4 12 0 22 6 26 14-8-6-20-10-30-12z"/>
+    <path d="M1058 90V34h4v56z"/><path d="M1060 34c-14-8-26-4-34 2 10-2 20 0 30 4-12 0-22 6-26 14 8-6 20-10 30-12zm0 0c14-8 26-4 34 2-10-2-20 0-30 4 12 0 22 6 26 14-8-6-20-10-30-12z"/></g>
+  </svg>
+</header>
+<nav aria-label="Sections"><div id="tabs">
+  <a href="#walkthrough">Walkthrough</a><a href="#collectibles">Collectibles</a><a href="#cheats">Cheats &amp; tips</a><a href="#cars">Cars</a><a href="#locations">Locations</a><a href="#money">Money</a>
+</div></nav>
+<main>
+  <section id="v-walkthrough">
+    <div class="two">
+      <div class="where">
+        <h3>Where you are</h3>
+        <label>Chapter<select id="chSel"></select></label>
+        <label>Last main mission you finished
+          <select id="lastSel"></select>
+          <span class="tag">Ticks it and every main mission before it. Untick anything you skipped below.</span></label>
+        <button type="button" id="lastBtn">Mark as done</button>
+        <label style="margin-top:14px">Completion % from your save<input id="pct" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 34.5"></label>
+        <label>Cash on hand<input id="cash2" type="number" min="0" inputmode="numeric" placeholder="e.g. 12000"></label>
+        <p class="tag">Your save's % alone can't tell which chapter or mission you're on, so the chapter and your ticks drive the plan. The % and your cash are added to your personal plan.</p>
+      </div>
+      <div class="card plan" id="plan"></div>
+    </div>
+    <div class="card" id="askBox" hidden style="margin-top:16px">
+      <h3>Personal plan</h3>
+      <p class="tag">Claude reads your chapter, ticks, cash and %, plus this page's guide notes, and writes your next steps. It only uses those facts and says when the guides don't cover something.</p>
+      <form class="row" id="askForm" style="margin-top:10px"><input class="grow" id="askQ" placeholder="Optional question, e.g. what should I do before the heist?" aria-label="Question"><button id="askBtn">Make my plan</button></form>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+    <div class="head" style="margin-top:28px"><h2>Chapter by chapter</h2><p>Tick main and side missions as you go.</p></div>
+    <div id="chapters"></div>
+    <div class="card" style="margin-top:16px">
+      <h3>Your own items</h3>
+      <form class="add" id="mForm"><input class="grow" id="mTitle" placeholder="Anything else you want to track" aria-label="Item" required><button>Add</button></form>
+      <ul class="list" id="mList"></ul>
+    </div>
+    <ul class="note" id="general"></ul>
+  </section>
+
+  <section id="v-collectibles" hidden>
+    <div class="head"><h2>Collectibles</h2><p>Count what you find. The "for 100%" number is how many you need for 100% completion.</p></div>
+    <div class="row"><button type="button" id="preset">Add all GTA 6 collectible types</button><span class="tag" id="presetNote"></span></div>
+    <form class="add" id="cForm">
+      <input class="grow" id="cName" placeholder="Or add your own set" aria-label="Set name" required>
+      <input id="cTotal" type="number" min="1" inputmode="numeric" placeholder="Total" aria-label="Total in set" style="width:120px" required>
+      <button>Add set</button>
+    </form>
+    <div class="grid" id="cList"></div>
+    <p class="note">Counts come from community guides one month after launch and some disagree. The note on each card says where.</p>
+  </section>
+
+  <section id="v-cheats" hidden>
+    <div class="head"><h2>Cheats &amp; tips</h2><input id="tSearch" type="search" placeholder="Search cheats and tips" aria-label="Search cheats and tips" class="grow" style="max-width:340px"></div>
+    <div class="grid" style="margin-bottom:16px">
+      <div class="card"><h3>How to enter cheats</h3><ol class="how" id="how"></ol></div>
+      <div class="card">
+        <h3>My cheats &amp; tips</h3>
+        <form class="add" id="tpForm"><input class="grow" id="tpText" placeholder="Write a cheat or tip to remember" aria-label="Tip" required><button>Save</button></form>
+        <ul class="list" id="tpList"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>All 61 cheats</h3>
+      <table class="stack"><thead><tr><th>Cheat</th><th>D-pad</th><th>Unlock</th></tr></thead><tbody id="chBody"></tbody></table>
+      <p class="note"><span class="flag">Unconfirmed</span> means gtawiki marks it as community-reported and not yet confirmed. <span class="flag w">Disputed</span> means the guides disagree. Codes come from fan guides, not Rockstar.</p>
+    </div>
+  </section>
+
+  <section id="v-cars" hidden>
+    <div class="head"><h2>Cars</h2><p>Find any car: search by name or area, or tap an area.</p></div>
+    <div class="where" style="margin-bottom:16px">
+      <h3>Find a car</h3>
+      <input id="carSearch" type="search" list="carNames" placeholder="e.g. Banshee, Starfish Island, Port Gellhorn" aria-label="Find a car" style="width:100%;margin-bottom:10px">
+      <datalist id="carNames"></datalist>
+      <div id="areaChips" class="filters" style="margin:0"></div>
+    </div>
+    <div id="finder" style="margin-bottom:16px"></div>
+    <div id="carLists">
+    <div class="grid" style="margin-bottom:16px">
+      <div class="card"><h3>How cars work</h3><ul class="list" id="carFacts"></ul></div>
+      <div class="card"><h3>Randy's Wish List</h3><div class="bar"><i id="randyBar" style="width:0"></i></div><p class="tag" id="randySum"></p><ul class="list" id="randyFacts"></ul></div>
+    </div>
+    <div class="card" style="margin-bottom:16px"><h3>Randy's cars</h3><p class="tag">Locations from PowerPyx, matched by guides-factory. Tick a car when you've delivered it.</p><ul class="list" id="randyList"></ul></div>
+    <div class="grid">
+      <div class="card"><h3>Rare cars</h3><p class="tag">Only cars at least two guides place in the same area. <span class="flag w">Places differ</span> means guides give different spots, and both are shown.</p><ul class="list" id="rareList"></ul></div>
+      <div>
+        <div class="card" style="margin-bottom:16px"><h3>Randy's mission cars</h3><ul class="list" id="missionList"></ul></div>
+        <div class="card"><h3>Wyman's cars (Ultimate Edition)</h3><ul class="list" id="wymanList"></ul></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Full interactive maps</h3><p class="tag">Fan-made maps with the real game map and car pins. They open in a new tab.</p><ul class="list" id="fullMaps"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-locations" hidden>
+    <div class="head"><h2>Locations</h2><input id="locSearch" type="search" placeholder="Search places" aria-label="Search places" class="grow" style="max-width:340px"></div>
+    <div class="grid">
+      <div class="card"><h3>Counties of Leonida</h3><ul class="list" id="regList"></ul><p class="note" id="regNote"></p></div>
+      <div class="card"><h3>Safehouses by chapter</h3><ul class="list" id="safeList"></ul><p class="note" id="safeNote"></p></div>
+      <div class="card"><h3>Pay 'n' Spray (19)</h3><ul class="list" id="payList"></ul><p class="note" id="payNote"></p></div>
+      <div class="card"><h3>Gun shops</h3><ul class="list" id="gunList"></ul><p class="note" id="gunNote"></p></div>
+      <div class="card"><h3>Airfields</h3><ul class="list" id="airList"></ul><p class="note" id="airNote"></p></div>
+      <div class="card"><h3>How many of each</h3><table><thead><tr><th>Place</th><th>Beebom</th><th>TheGamer</th></tr></thead><tbody id="svcBody"></tbody></table><p class="note">Counts of map icons from each guide. Where they differ, both are shown.</p></div>
+    </div>
+  </section>
+
+  <section id="v-money" hidden>
+    <div class="head"><h2>Money planner</h2><p>Put in your cash and what your businesses earn, and see when you can afford each thing on your list.</p></div>
+    <div class="stats">
+      <label class="stat">Cash on hand<b><input id="cash" type="number" min="0" inputmode="numeric" aria-label="Cash on hand" style="width:100%;font:inherit;font-size:28px;background:transparent;color:var(--sun);border-color:rgba(255,255,255,.3)"></b></label>
+      <div class="stat">Income per hour played<b id="rate">$0</b></div>
+      <div class="stat">Left on your wishlist<b id="need">$0</b></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Businesses</h3>
+        <form class="add" id="bForm">
+          <input class="grow" id="bName" placeholder="Business name" aria-label="Business name" required>
+          <input id="bRate" type="number" min="0" inputmode="numeric" placeholder="$ per hour" aria-label="Dollars per hour" style="width:130px" required>
+          <button>Add</button>
+        </form>
+        <ul class="list" id="bList"></ul>
+      </div>
+      <div class="card">
+        <h3>Wishlist</h3>
+        <form class="add" id="wForm">
+          <input class="grow" id="wName" placeholder="Car, property, weapon…" aria-label="Item" required>
+          <input id="wPrice" type="number" min="0" inputmode="numeric" placeholder="Price" aria-label="Price" style="width:130px" required>
+          <button>Add</button>
+        </form>
+        <ul class="list" id="wList"></ul>
+        <p class="note">Cheapest first. Times assume you save all business income.</p>
+      </div>
+      <div class="card">
+        <h3>Money facts from the guides</h3>
+        <ul class="list" id="mFacts"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" hidden><span id="toastMsg"></span><button id="undo">Undo</button></div>
+
+<script src="guide-data.js"></script>
+<script>
+{
+const G=window.GUIDE;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n||0).toLocaleString();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const KEY='gta6-companion-v1';
+const ARW={U:'↑',D:'↓',L:'←',R:'→'};
+const FL={m:'Missable',t:'Time-sensitive',j:'Jason only',l:'Lucia only',s:'Solo only',u:'Ultimate Edition',n:'Night only'};
+let items={}, base=null, db=null, ready=false, queue=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){items={}}
+const all=k=>Object.values(items).filter(i=>i.kind===k).sort((a,b)=>(a.ts||0)-(b.ts||0));
+
+/* parse guide */
+const CH=G.chapters.map(c=>({...c,
+  mainK:c.main.map((t,i)=>({k:'c'+c.n+'-m'+i,t})),
+  sideK:c.side.map(s=>{const [t,f,who]=s.split('|');return {k:'c'+c.n+'-s:'+t,t,f:f||'',who:who||''}}),
+  beforeK:c.before.map((t,i)=>({k:'c'+c.n+'-b'+i,t}))}));
+const ALLMAIN=CH.flatMap(c=>c.mainK);
+
+function keepLocal(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function write(it,del,quiet){
+  if(del)delete items[it.id];else items[it.id]=it;
+  keepLocal();if(!quiet)render();
+  if(db&&ready)send(it,del);else queue.push([it,del]);
+}
+function send(it,del){const ref=db.doc(base+'/'+it.id);(del?ref.delete():ref.set(it)).catch(()=>setStatus('Couldn’t save to your account. Kept in this browser.'))}
+const setStatus=t=>$('status').textContent=t;
+const isOn=k=>!!items['k-'+k];
+const setCheck=(k,on,quiet)=>{if(on===isOn(k))return;write({id:'k-'+k,kind:'check',ts:Date.now()},!on,quiet)};
+const pos=()=>items.pos||{id:'pos',kind:'pos',ch:1,pct:null};
+const settings=()=>items.settings||{id:'settings',kind:'settings',cash:0};
+
+/* toast */
+let last=null,tt;
+$('undo').onclick=()=>{if(last){write(last);last=null}$('toast').hidden=true};
+function del(id,label){const it=items[id];if(!it)return;write(it,true);last=it;$('toastMsg').textContent=label+' removed';$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+
+/* walkthrough */
+const flags=f=>[...f].map(x=>`<span class="flag${'mt'.includes(x)?' w':''}">${FL[x]||''}</span>`).join('');
+function chItem(o,extra){const on=isOn(o.k);return `<li class="${on?'done':''}"><label><input type="checkbox" data-k="${o.k}" ${on?'checked':''}><span class="t">${esc(o.t)}${extra||''}</span></label></li>`}
+function renderWalk(){
+  const p=pos(),c=CH.find(x=>x.n===p.ch)||CH[0];
+  const done=ALLMAIN.filter(m=>isOn(m.k)).length;
+  $('overall').innerHTML=Math.round(done/ALLMAIN.length*100)+'%<small>'+done+' of '+ALLMAIN.length+' story missions ticked</small>';
+  $('chSel').innerHTML=CH.map(x=>`<option value="${x.n}" ${x.n===c.n?'selected':''}>${x.name}</option>`).join('');
+  const lastDone=[...c.mainK].reverse().find(m=>isOn(m.k));
+  $('lastSel').innerHTML='<option value="">Pick a mission</option>'+c.mainK.map(m=>`<option value="${m.k}" ${lastDone&&lastDone.k===m.k?'selected':''}>${esc(m.t)}</option>`).join('');
+  if(document.activeElement!==$('pct'))$('pct').value=p.pct??'';
+  if(document.activeElement!==$('cash2'))$('cash2').value=settings().cash||'';
+
+  /* plan */
+  const ei=c.mainK.findIndex(m=>m.t.startsWith(c.ender));
+  const left=c.mainK.filter((m,i)=>i<ei&&!isOn(m.k));
+  const cd=c.mainK.filter(m=>isOn(m.k)).length;
+  const sideOpen=c.sideK.filter(s=>!isOn(s.k)).sort((a,b)=>(/[mt]/.test(b.f)?1:0)-(/[mt]/.test(a.f)?1:0));
+  const cash=+settings().cash||0;
+  let h=`<h3>Before ${esc(c.ender)}</h3><p>${esc(c.enderNote)}</p><div class="bar"><i style="width:${cd/c.mainK.length*100}%"></i></div><p class="tag">${cd} of ${c.mainK.length} ${c.name} main missions ticked</p>`;
+  if(c.cashTarget)h+=`<p class="${cash>=c.cashTarget?'okc':'warn'}">Have at least ${money(c.cashTarget)} ${esc(c.cashLabel)}. You entered ${money(cash)}.</p>`;
+  h+=`<h3>Must do before you go</h3>`+(c.beforeK.length?`<ul class="list" data-list>${c.beforeK.map(b=>chItem(b)).join('')}</ul>`:`<p class="tag">The guides I read give no warnings for this chapter. A manual save before ${esc(c.ender)} is still a good idea.</p>`);
+  h+=`<h3>Main missions left before ${esc(c.ender)} <span class="tag">${left.length}</span></h3>`+(left.length?`<ul class="list" data-list>${left.slice(0,6).map(m=>chItem(m)).join('')}</ul>${left.length>6?`<p class="tag">and ${left.length-6} more in the chapter list below.</p>`:''}`:`<p class="okc">All ticked.</p>`);
+  h+=`<h3>Side missions still open <span class="tag">${sideOpen.length}</span></h3>`+(sideOpen.length?`<ul class="list" data-list>${sideOpen.map(s=>chItem(s,(s.who?` <span class="tag">${esc(s.who)}</span>`:'')+flags(s.f))).join('')}</ul>`:`<p class="okc">All done.</p>`);
+  h+=`<h3>Money</h3>`+(c.money.length?c.money.map(m=>`<p>${esc(m)}</p>`).join(''):`<p class="tag">The guides I read give no money tips for this chapter.</p>`);
+  if(c.notes.length)h+=`<h3>Good to know</h3>`+c.notes.map(n=>`<p>${esc(n)}</p>`).join('');
+  $('plan').innerHTML=h;
+
+  /* chapter list */
+  const openCh=[...document.querySelectorAll('details.ch[open]')].map(d=>+d.dataset.n);
+  $('chapters').innerHTML=CH.map(x=>{const d=x.mainK.filter(m=>isOn(m.k)).length,sd=x.sideK.filter(s=>isOn(s.k)).length;
+    const open=openCh.length?openCh.includes(x.n):x.n===c.n;
+    return `<details class="ch" data-n="${x.n}" ${open?'open':''}><summary><span>${x.name}</span><span class="tag" style="flex:none">${d}/${x.mainK.length} main · ${sd}/${x.sideK.length} side</span></summary><div class="in">
+      <div><h3>Main missions</h3><ul class="list" data-list>${x.mainK.map(m=>chItem(m,m.t.startsWith(x.ender)?' <span class="flag w">'+(x.n===1?'Last free roam':'Ends chapter')+'</span>':'')).join('')}</ul></div>
+      <div><h3>Side missions</h3><ul class="list" data-list>${x.sideK.map(s=>chItem(s,(s.who?` <span class="tag">${esc(s.who)}</span>`:'')+flags(s.f))).join('')}</ul></div></div></details>`}).join('');
+  /* own items */
+  const ms=all('mission');
+  $('mList').innerHTML=ms.length?ms.map(m=>`<li class="${m.done?'done':''}"><input type="checkbox" data-tog="${esc(m.id)}" ${m.done?'checked':''} aria-label="Done: ${esc(m.title)}"><span class="t">${esc(m.title)}</span><button class="x" data-del="${esc(m.id)}" aria-label="Remove ${esc(m.title)}">✕</button></li>`).join(''):'<li class="empty">Nothing added.</li>';
+}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)setCheck(k,e.target.checked)});
+$('chSel').onchange=()=>write({...pos(),ch:+$('chSel').value});
+$('lastBtn').onclick=()=>{const k=$('lastSel').value;if(!k)return;const idx=ALLMAIN.findIndex(m=>m.k===k);ALLMAIN.slice(0,idx+1).forEach(m=>setCheck(m.k,true,true));render()};
+$('pct').onchange=()=>{const v=$('pct').value===''?null:Math.min(100,Math.max(0,+$('pct').value));write({...pos(),pct:v})};
+$('cash2').onchange=()=>write({...settings(),cash:Math.max(0,+$('cash2').value||0)});
+$('mForm').onsubmit=e=>{e.preventDefault();const t=$('mTitle').value.trim();if(!t)return;write({id:uid(),kind:'mission',title:t,cat:'Own',done:false,ts:Date.now()});$('mTitle').value=''};
+$('mList').onchange=e=>{const id=e.target.dataset.tog;if(id&&items[id])write({...items[id],done:e.target.checked})};
+$('mList').onclick=e=>{const b=e.target.closest('[data-del]');if(b)del(b.dataset.del,'Item')};
+$('general').innerHTML=G.general.map(g=>`<li>${esc(g)}</li>`).join('');
+
+/* collectibles */
+function renderSets(){
+  const ss=all('set');
+  $('cList').innerHTML=ss.length?ss.map(s=>{const p=Math.min(100,s.found/s.total*100),need=s.need||0;
+    return `<div class="card" data-set="${esc(s.id)}"><h3>${esc(s.name)}</h3>
+    <div class="count"><button type="button" data-step="-1" aria-label="One fewer">−</button><span>${s.found} / ${s.total}</span><button type="button" data-step="1" aria-label="Found one">+</button></div>
+    <div class="bar ${need&&s.found>=need?'ok':''}"><i style="width:${p}%"></i></div>
+    <p class="tag">${need?(s.found>=need?'Enough for 100%':'For 100%: '+need+' ('+(need-s.found)+' to go)'):'Not needed for 100%'}</p>
+    ${s.info?`<p class="note">${esc(s.info)}</p>`:''}
+    <textarea data-note aria-label="Notes for ${esc(s.name)}" placeholder="Your notes">${esc(s.note)}</textarea>
+    <button class="x" data-del="${esc(s.id)}">Remove</button></div>`}).join('')
+    :'<p class="empty">No sets yet. Use the button above to add every GTA 6 collectible type.</p>';
+  const have=new Set(ss.map(s=>s.name));const miss=G.collectibles.filter(c=>!have.has(c[0])).length;
+  $('preset').disabled=!miss;$('presetNote').textContent=miss?miss+' types to add':'All added';
+}
+$('preset').onclick=()=>{const have=new Set(all('set').map(s=>s.name));let t=Date.now();G.collectibles.forEach(([n,tot,need,info])=>{if(!have.has(n))write({id:uid(),kind:'set',name:n,total:tot,need,info,found:0,note:'',ts:t++},false,true)});render()};
+$('cForm').onsubmit=e=>{e.preventDefault();const n=$('cName').value.trim(),t=parseInt($('cTotal').value,10);if(!n||!(t>0))return;write({id:uid(),kind:'set',name:n,total:t,found:0,note:'',ts:Date.now()});$('cName').value='';$('cTotal').value=''};
+$('cList').onclick=e=>{const card=e.target.closest('[data-set]');if(!card)return;const s=items[card.dataset.set];
+  const st=e.target.closest('[data-step]');if(st&&s){const f=Math.max(0,Math.min(s.total,s.found+ +st.dataset.step));if(f!==s.found)write({...s,found:f})}
+  if(e.target.closest('[data-del]'))del(card.dataset.set,'Set')};
+$('cList').addEventListener('change',e=>{if(!e.target.matches('[data-note]'))return;const s=items[e.target.closest('[data-set]').dataset.set];if(s&&s.note!==e.target.value)write({...s,note:e.target.value},false,true)});
+
+/* cheats & tips */
+$('how').innerHTML=G.cheatHow.map(h=>`<li>${esc(h)}</li>`).join('');
+function renderTips(){
+  const q=$('tSearch').value.trim().toLowerCase(),m=s=>!q||s.toLowerCase().includes(q);
+  const rows=G.cheats.filter(c=>m(c[0]+' '+c[1]+' '+c[3]));
+  $('chBody').innerHTML=rows.length?rows.map(([g,n,s,u,f])=>`<tr><td><b>${esc(n)}</b> <span class="tag">${esc(g)}</span>${f==='u'?'<span class="flag">Unconfirmed</span>':f==='d'?'<span class="flag w">Disputed</span>':''}${G.cheatNotes[n]?`<div class="note">${esc(G.cheatNotes[n])}</div>`:''}</td><td class="seq">${[...s].map(x=>ARW[x]).join('')}</td><td>${esc(u)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">No match.</td></tr>';
+  const tp=all('tip').concat(all('cheat').map(c=>({...c,text:c.name+': '+c.code+' ('+c.plat+')'}))).filter(t=>m(t.text));
+  $('tpList').innerHTML=tp.length?tp.map(t=>`<li><span class="t">${esc(t.text)}</span><button class="x" data-del="${esc(t.id)}" aria-label="Remove">✕</button></li>`).join(''):'<li class="empty">'+(q?'No match.':'Nothing saved yet.')+'</li>';
+}
+$('tSearch').oninput=renderTips;
+$('tpForm').onsubmit=e=>{e.preventDefault();const t=$('tpText').value.trim();if(!t)return;write({id:uid(),kind:'tip',text:t,ts:Date.now()});$('tpText').value=''};
+$('tpList').onclick=e=>{const b=e.target.closest('[data-del]');if(b)del(b.dataset.del,'Tip')};
+
+/* money */
+function hrs(h){if(h<1)return Math.max(1,Math.round(h*60))+' min';return (h<10?h.toFixed(1):Math.round(h))+' h'}
+$('mFacts').innerHTML=(G.moneyAny||[]).map(m=>`<li><span class="t">${esc(m)}</span></li>`).concat(CH.flatMap(c=>c.money.map(m=>`<li><span class="t"><b>${c.name}:</b> ${esc(m)}</span></li>`)).concat(['<li><span class="t">Collectible cards sell at pawn shops.</span></li>'])).join('');
+function renderMoney(){
+  const cash=+settings().cash||0;
+  if(document.activeElement!==$('cash'))$('cash').value=cash||'';
+  const bs=all('biz'),rate=bs.reduce((a,b)=>a+(+b.rate||0),0);
+  $('rate').textContent=money(rate);
+  $('bList').innerHTML=bs.length?bs.map(b=>`<li><span class="t">${esc(b.name)}</span><span class="tag">${money(b.rate)}/h</span><button class="x" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.name)}">✕</button></li>`).join(''):'<li class="empty">No businesses yet.</li>';
+  const ws=all('buy').sort((a,b)=>(a.done-b.done)||(a.price-b.price));
+  const need=ws.filter(w=>!w.done).reduce((a,w)=>a+(+w.price||0),0);
+  $('need').textContent=money(Math.max(0,need-cash));
+  $('wList').innerHTML=ws.length?ws.map(w=>{const p=Math.min(100,w.price?cash/w.price*100:100),short=w.price-cash;
+    const when=w.done?'Bought':short<=0?'You can afford this now':rate>0?money(short)+' to go · about '+hrs(short/rate):money(short)+' to go';
+    return `<li class="${w.done?'done':''}"><input type="checkbox" data-tog="${esc(w.id)}" ${w.done?'checked':''} aria-label="Bought ${esc(w.name)}"><span class="t">${esc(w.name)} <span class="tag">${money(w.price)}</span><br><span class="tag">${when}</span>${w.done?'':`<span class="bar" style="display:block"><i style="width:${p}%;background:var(--teal)"></i></span>`}</span><button class="x" data-del="${esc(w.id)}" aria-label="Remove ${esc(w.name)}">✕</button></li>`}).join(''):'<li class="empty">Add what you’re saving for.</li>';
+}
+$('cash').onchange=()=>write({...settings(),cash:Math.max(0,+$('cash').value||0)});
+$('bForm').onsubmit=e=>{e.preventDefault();const n=$('bName').value.trim();if(!n)return;write({id:uid(),kind:'biz',name:n,rate:Math.max(0,+$('bRate').value||0),ts:Date.now()});$('bName').value='';$('bRate').value=''};
+$('wForm').onsubmit=e=>{e.preventDefault();const n=$('wName').value.trim();if(!n)return;write({id:uid(),kind:'buy',name:n,price:Math.max(0,+$('wPrice').value||0),done:false,ts:Date.now()});$('wName').value='';$('wPrice').value=''};
+$('bList').onclick=e=>{const b=e.target.closest('[data-del]');if(b)del(b.dataset.del,'Business')};
+$('wList').onclick=e=>{const b=e.target.closest('[data-del]');if(b)del(b.dataset.del,'Item')};
+$('wList').onchange=e=>{const id=e.target.dataset.tog;if(id&&items[id])write({...items[id],done:e.target.checked})};
+
+
+/* side ticks used index keys before 2026-12-12 v4; convert them to name keys.
+   Old Ch3 list had That's Where The Money Is at index 15; it now ends Ch4's list. */
+function migrate(){
+  Object.keys(items).forEach(id=>{const m=/^k-c(\d)-s(\d+)$/.exec(id);if(!m)return;
+    const n=+m[1],i=+m[2];let tgt=null;
+    if(n===3&&i===15)tgt=CH[3].sideK[CH[3].sideK.length-1];
+    else{const c=CH[n-1];if(c)tgt=c.sideK[n===3&&i>15?i-1:i]}
+    write(items[id],true,true);if(tgt)setCheck(tgt.k,true,true)});
+}
+/* cars */
+const li=t=>`<li><span class="t">${esc(t)}</span></li>`;
+$('carFacts').innerHTML=G.carFacts.map(li).join('');
+$('randyFacts').innerHTML=G.randyFacts.map(li).join('');
+$('wymanList').innerHTML=G.wymanFacts.map(li).join('');
+function carRow(pre,[n,where,pay,other],flag){const k=pre+n,on=isOn(k);
+  return `<li class="${on?'done':''}"><label><input type="checkbox" data-k="${esc(k)}" ${on?'checked':''}><span class="t"><b>${esc(n)}</b>${pay?` <span class="tag">${esc(pay)}</span>`:''}${flag?'<span class="flag w">Places differ</span>':''}<br>${esc(where)}${other?`<br><span class="tag">${esc(other)}</span>`:''}</span></label></li>`}
+const ALLCARS=[...G.randy.map(r=>({type:'Randy\u2019s Wish List',pre:'car-r:',n:r[0],where:r[1],pay:r[2],other:r[3],d:false})),
+  ...G.missionCars.map(r=>({type:'Randy mission car',pre:'car-m:',n:r[0],where:r[1],pay:r[2],other:r[3],d:false})),
+  ...G.rare.map(r=>({type:'Rare car',pre:'car-x:',n:r[0],where:r[1],pay:'',other:r[2],d:r[3]==='d'}))];
+function county(a){if(!a)return '';const r=G.regions.find(([c,list])=>c.toLowerCase()===a.toLowerCase()||list.toLowerCase().includes(a.toLowerCase()));return r?r[0]+(a==='Ambrosia'?' (one guide also says Leonard County)':''):''}
+$('carNames').innerHTML=ALLCARS.map(c=>`<option value="${esc(c.n)}">`).join('');
+const AREAS={};ALLCARS.forEach(c=>{const a=G.carArea[c.n];if(a&&a!=='No fixed spot')AREAS[a]=(AREAS[a]||0)+1});
+$('areaChips').innerHTML=Object.keys(AREAS).sort().map(a=>`<button type="button" data-area="${esc(a)}">${esc(a)} <span class="tag" style="color:inherit">${AREAS[a]}</span></button>`).join('');
+$('areaChips').onclick=e=>{const b=e.target.closest('[data-area]');if(!b)return;$('carSearch').value=b.dataset.area;renderCars();$('finder').scrollIntoView({block:'nearest'})};
+$('fullMaps').innerHTML=G.fullMaps.map(([t,u])=>`<li><span class="t"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></span></li>`).join('');
+function carCard(c){const a=G.carArea[c.n]||'',co=county(a),mp=G.carMap[c.n],on=isOn(c.pre+c.n);
+  return `<div class="card"><label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-k="${esc(c.pre+c.n)}" ${on?'checked':''} aria-label="Done: ${esc(c.n)}"><span class="t"><b style="font-size:18px">${esc(c.n)}</b><br><span class="tag">${esc(c.type)}${c.pay?' \u00b7 '+esc(c.pay):''}</span>${c.d?'<span class="flag w">Places differ</span>':''}</span></label>
+  <p style="margin:10px 0 4px"><b>${esc(a)}</b>${co?` <span class="tag">${esc(co)}</span>`:''}</p><p style="margin:0">${esc(c.where)}</p>${c.other?`<p class="note">${esc(c.other)}</p>`:''}
+  ${mp?`<p style="margin:12px 0 0"><a href="${esc(mp[0])}" target="_blank" rel="noopener" style="display:inline-block;background:var(--pink);color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none">Open on map</a></p><p class="note">${esc(mp[1])}. I couldn't check that the link centres on the pin.</p>`:`<p class="note">No exact map link found for this car. Try the full maps at the bottom of this tab.</p>`}</div>`}
+function renderCars(){
+  {const q=$('carSearch').value.trim().toLowerCase();
+   document.querySelectorAll('#areaChips [data-area]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.area.toLowerCase()===q)));
+   if(q){const main=ALLCARS.filter(c=>[c.n,c.where,G.carArea[c.n]||'',county(G.carArea[c.n])].join(' ').toLowerCase().includes(q));
+     const alt=ALLCARS.filter(c=>!main.includes(c)&&(c.other||'').toLowerCase().includes(q));
+     $('finder').innerHTML=(main.length?`<p class="tag">${main.length} car${main.length>1?'s':''} found</p><div class="grid">${main.map(carCard).join('')}</div>`:'<p class="empty">No car matches that. Try a car name or an area like Capri.</p>')
+       +(alt.length?`<h3 style="margin-top:20px">Other guides put these here</h3><p class="tag">The main guide places these elsewhere; another guide mentions this spot.</p><div class="grid">${alt.map(carCard).join('')}</div>`:'');
+     $('carLists').hidden=true;}
+   else{$('finder').innerHTML='';$('carLists').hidden=false}}
+  const m=()=>true;
+  const done=G.randy.filter(r=>isOn('car-r:'+r[0])).length;
+  $('randyBar').style.width=(done/G.randy.length*100)+'%';$('randySum').textContent=done+' of '+G.randy.length+' delivered';
+  const rl=G.randy.filter(m);$('randyList').innerHTML=rl.length?rl.map(r=>carRow('car-r:',r)).join(''):'<li class="empty">No match.</li>';
+  const ml=G.missionCars.filter(m);$('missionList').innerHTML=ml.length?ml.map(r=>carRow('car-m:',r)).join(''):'<li class="empty">No match.</li>';
+  const xl=G.rare.filter(m);$('rareList').innerHTML=xl.length?xl.map(([n,w,no,f])=>carRow('car-x:',[n,w,'',no],f==='d')).join(''):'<li class="empty">No match.</li>';
+}
+$('carSearch').oninput=renderCars;
+
+/* locations */
+$('regNote').textContent=G.regionNote;$('safeNote').textContent=G.safehouseNote;$('payNote').textContent=G.payNote;$('gunNote').textContent=G.gunNote;$('airNote').textContent=G.airNote;
+function renderLocs(){
+  const q=$('locSearch').value.trim().toLowerCase(),m=a=>!q||[].concat(a).join(' ').toLowerCase().includes(q),none='<li class="empty">No match.</li>';
+  const rows=(arr,f)=>{const r=arr.filter(m);return r.length?r.map(f).join(''):none};
+  $('regList').innerHTML=rows(G.regions,([c,a])=>`<li><span class="t"><b>${esc(c)}</b><br>${esc(a)}</span></li>`);
+  $('safeList').innerHTML=rows(G.safehouses,([n,a,ch,no])=>`<li><span class="t"><b>${esc(n)}</b> <span class="tag">${esc(ch)}</span><br>${esc(a)}${no?`<br><span class="tag">${esc(no)}</span>`:''}</span></li>`);
+  $('payList').innerHTML=rows(G.payNSpray,p=>li(p));
+  $('gunList').innerHTML=rows(G.gunShops,([n,a])=>`<li><span class="t"><b>${esc(n)}</b><br><span class="tag">${esc(a)}</span></span></li>`);
+  $('airList').innerHTML=rows(G.airfields,([n,a])=>`<li><span class="t"><b>${esc(n)}</b><br><span class="tag">${esc(a)}</span></span></li>`);
+  const sv=G.services.filter(s=>m(s[0]));
+  $('svcBody').innerHTML=sv.length?sv.map(([t,b,g])=>`<tr><td>${esc(t)}</td><td>${b===''?'not listed':b}</td><td${b!==''&&g!==''&&b!==g?' class="warn"':''}>${g===''?'not listed':g}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">No match.</td></tr>';
+}
+$('locSearch').oninput=renderLocs;
+
+function render(){renderWalk();renderSets();renderTips();renderCars();renderLocs();renderMoney()}
+
+/* tabs via hash; old names still work */
+const views=['walkthrough','collectibles','cheats','cars','locations','money'],alias={progress:'walkthrough',tips:'cheats'};
+function route(){let v=location.hash.slice(1);v=alias[v]||v;if(!views.includes(v))v='walkthrough';
+  views.forEach(n=>$('v-'+n).hidden=n!==v);
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  try{localStorage.setItem(KEY+'-tab',v)}catch(e){}}
+window.addEventListener('hashchange',route);
+if(!location.hash){try{const t=localStorage.getItem(KEY+'-tab');if(t&&views.includes(t))history.replaceState(null,'','#'+t)}catch(e){}}
+route();migrate();render();
+
+/* account sync */
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;base='data/users/'+id;setStatus('Loading your saves…');
+    const timer=setTimeout(()=>{if(!ready)setStatus('Couldn’t reach your account. Saving in this browser for now.')},10000);
+    db.collection(base).onSnapshot(snap=>{
+      if(snap.metadata&&snap.metadata.fromCache&&!ready)return;
+      clearTimeout(timer);
+      const remote={};snap.docs.forEach(s=>{remote[s.id]={...s.data()}});
+      if(!ready){
+        ready=true;const pending=queue;queue=[];
+        if(!snap.docs.length){Object.values(items).forEach(it=>send(it))}
+        else{items=remote;pending.forEach(([it,dl])=>{if(dl)delete items[it.id];else items[it.id]=it;send(it,dl)})}
+      }else items=remote;
+      migrate();keepLocal();render();setStatus('Saved to your Claude account · same on every device');
+    },()=>{clearTimeout(timer);setStatus('Couldn’t reach your account. Saving in this browser for now.')});
+  }catch(e){}
+})();
+
+/* personal plan */
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample)return;
+  $('askBox').hidden=false;let busy=null;
+  $('askForm').onsubmit=async e=>{
+    e.preventDefault();
+    if(busy)busy.abort();busy=new AbortController();
+    const p=pos(),c=CH.find(x=>x.n===p.ch)||CH[0];
+    const facts={chapter:c.name,chapter_point_of_no_return_mission:c.ender,ender_note:c.enderNote,cash_target:c.cashTarget?money(c.cashTarget)+' '+c.cashLabel:null,
+      must_do_before_leaving:c.beforeK.map(b=>({task:b.t,done:isOn(b.k)})),
+      main_missions_not_ticked:c.mainK.filter(m=>!isOn(m.k)).map(m=>m.t),
+      side_missions_not_ticked:c.sideK.filter(s=>!isOn(s.k)).map(s=>s.t+(s.who?' ['+s.who+']':'')+(s.f?' ('+[...s.f].map(x=>FL[x]).join(', ')+')':'')),
+      money_facts:c.money,notes:c.notes,general:G.general,
+      player:{cash_on_hand:+settings().cash||0,save_completion_percent:p.pct,collectibles:all('set').map(s=>s.name+': '+s.found+'/'+s.total+(s.need?' (need '+s.need+' for 100%)':'')),businesses:all('biz').map(b=>b.name+' $'+b.rate+'/h')}};
+    const q=$('askQ').value.trim();
+    const prompt='You help a player of Grand Theft Auto VI get the most out of their current chapter before its last mission. Use ONLY the facts in the JSON below. Do not add mission rewards, payouts, locations, unlocks or strategies that are not in it. If the player asks something the facts do not cover, say the guides on this page do not cover it. Write a short, ordered checklist: first anything missable or time-sensitive, then what protects their money, then side missions, then main missions to finish before the last one. Plain text, no markdown, under 220 words.\n\nFACTS: '+JSON.stringify(facts)+'\n\n'+(q?'Player question: '+q:'Make the checklist.');
+    $('answer').textContent='Thinking…';$('askBtn').disabled=true;
+    try{const r=await sample(prompt,{signal:busy.signal,cache:false,onText:({text})=>{$('answer').textContent=text}});$('answer').textContent=r.text}
+    catch(err){if(err&&err.code==='not_granted')$('askBox').hidden=true;else if(err&&err.name!=='AbortError')$('answer').textContent=err&&err.code==='rate_limited'?'Too many requests. Try again in a minute.':'Couldn’t make a plan just now.'}
+    finally{$('askBtn').disabled=false}
+  };
+})();
+}
+</script>
+</body>
+</html>
